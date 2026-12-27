@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>Install Extension | DMCCDossier Local</title>
+  <meta name="description" content="Install DMCCDossier Local v1.0.1 MV3 Chrome &amp; Edge extension with zero host_permissions, zero webRequest, and connect-src 'none'.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../"><span class="brand-dot"></span>DMCCDossier Local</a>
+      <nav class="nav-links">
+        <a href="../">Interactive Workbench</a>
+        <a href="../dmcc-2024-guide/">DMCC 2024 Guide</a>
+        <a class="active" href="./">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">ZERO HOST PERMISSIONS &middot; ZERO WEBREQUEST &middot; MV3</span>
+      <h1>Install <code>DMCCDossier Local v1.0.1</code></h1>
+      <p>Record UK B2C checkout funnels (PLP &rarr; PDP &rarr; Cart &rarr; authenticated Checkout) and run 100% local <code>UK DMCC Act 2024 Part 4 Ch.1</code> (<code>s.230</code> &amp; <code>Sch.20</code>) + <code>CMA207</code> pre-checks directly in Chrome or Microsoft Edge Side Panel.</p>
+      <div class="notice-banner">
+        <strong>Explicit Scope &amp; Technical Boundary:</strong> Runs with <code>host_permissions: []</code>, zero <code>webRequest</code>, and zero <code>debugger</code>. Does <strong>NOT</strong> read <code>HttpOnly</code> cookies, cross-origin <code>&lt;iframe&gt;</code> internal DOM, or server traffic. Anchored strictly to in-force Part 4 Ch.1 (deferred Part 4 Ch.2 subscriptions out of scope). Technical pre-check evidence only &mdash; <strong>NOT legal advice</strong>.
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>1. Zero-Wide-Permission Cross-Step Funnel Architecture</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Declared Store Permissions</h3>
+          <p class="sub"><code>permissions: ["activeTab", "scripting", "sidePanel", "storage"]</code></p>
+          <p class="sub"><strong>Zero</strong> <code>host_permissions</code>. <strong>Zero</strong> <code>optional_host_permissions</code>. <strong>Zero</strong> <code>webRequest</code> / <code>debugger</code>. CSP locks <code>connect-src 'none'</code> so no checkout DOM, basket total, or PDF ever leaves your machine.</p>
+        </div>
+        <div class="card">
+          <h3>Authenticated Checkout Coverage</h3>
+          <p class="sub">Because recording runs locally via <code>activeTab</code> + <code>chrome.storage.local</code>, QA teams can audit logged-in member checkouts, UK postcode delivery estimators, and SPA modals that cloud crawlers cannot reach, with PII automatically redacted.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Local Unpacked Setup (Pre-Launch v1.0.1)</h2>
+      <ol>
+        <li>Download and extract <code>dmccdossier-local-v1.0.1-store.zip</code> into a permanent local directory.</li>
+        <li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>) and enable <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and select the extracted folder containing <code>manifest.json</code>.</li>
+        <li>Open any UK B2C store PLP or PDP, open the <strong>DMCCDossier Local</strong> Side Panel, and click <strong>Record Step</strong>.</li>
+        <li>Proceed through Basket/Cart and authenticated Checkout, clicking <strong>Record Step</strong> at each stage to calculate cross-step GBP drip deltas, detect ex-VAT headlines, pre-ticked SPA add-ons, and Schedule 20 review issues, then export A4 PDF (with live Web Crypto SHA-256) or UTF-8 BOM CSV.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>3. Pre-Launch Tier Summary</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Free Preview ($0)</h3><p class="sub">First 3 funnel steps / top-6 findings in watermarked A4 PDF, full on-screen funnel delta &amp; findings, CSV locked.</p></div>
+        <div class="card"><h3>Solo ($39 one-time)</h3><p class="sub">Unlimited local funnel steps, clean unwatermarked PDF (zero Preview labels) + UTF-8 BOM CSV. Checkout disabled in v1.0.1 pre-launch.</p></div>
+        <div class="card"><h3>UK E-Com Agency ($69 one-time)</h3><p class="sub">Custom org/client/auditor branding, local PNG/JPEG logo upload + Remove Logo, clean PDF &amp; CSV. Checkout disabled in v1.0.1 pre-launch.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>DMCCDossier Local v1.0.1 &middot; Technical DOM &amp; Funnel Pre-Check Only &middot; Part 4 Ch.2 subscriptions out of scope &middot; NOT legal advice.</div>
+      <div class="footer-copy">&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, re-uploading, or redistribution is prohibited.</div>
+    </div>
+  </footer>
+</body>
+</html>

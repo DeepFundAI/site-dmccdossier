@@ -1,0 +1,30 @@
+DMCCDossier Local v1.0.1 -- Third-Party Software Notices
+========================================================
+Copyright (c) 2026 DeepFundAI. Original Work. All Rights Reserved.
+
+1. pdf-lib (v1.17.1)
+   - Website: https://pdf-lib.js.org/
+   - License: MIT License (see vendor/pdf-lib-LICENSE.txt)
+   - File: vendor/pdf-lib.min.js (unmodified official UMD bundle)
+   - SHA-256: 0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f
+   - Usage: 100% local client-side A4 PDF compliance dossier generation inside
+     the browser and MV3 extension side panel with zero cloud uploads.
+
+2. Technical Scope & Legal Boundary Notice
+   - DMCCDossier Local is an independent local DOM and cross-step checkout
+     funnel technical pre-check QA tool referencing UK Digital Markets,
+     Competition and Consumers Act 2024 Part 4 Chapter 1 (s.225-227, s.230
+     drip pricing & Schedule 20 para.13 fake/concealed incentivised reviews,
+     in force 6 April 2025) and CMA207 guidance (April 2025; CMA direct
+     administrative penalty ceiling up to 10% of global annual turnover or
+     GBP 300,000, whichever is higher).
+   - Explicit Out-of-Scope Boundary: Does NOT cover deferred UK DMCC Act
+     2024 Part 4 Chapter 2 subscription contract rules, and is fully
+     separate from US hotel/ticket pricing tools.
+   - Technical Boundary: Zero host_permissions, zero webRequest, zero
+     debugger (activeTab, scripting, sidePanel, storage only; connect-src
+     none). Does NOT intercept network traffic, read HttpOnly cookies, or
+     inspect cross-origin <iframe> internal DOM.
+   - Non-Legal-Advice Notice: Technical DOM & funnel pre-check evidence
+     only -- NOT legal advice and NOT an official CMA compliance approval.
+   - All bundled UI icons are original neutral geometric marks.

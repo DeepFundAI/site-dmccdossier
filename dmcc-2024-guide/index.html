@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>UK DMCC Act 2024 Part 4 Ch.1 &amp; CMA207 Guide | DMCCDossier Local</title>
+  <meta name="description" content="Deterministic pre-check matrix for UK DMCC Act 2024 Part 4 Ch.1 (s.225-227, s.230 drip pricing, Sch.20 para.13 fake reviews) and CMA207.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../"><span class="brand-dot"></span>DMCCDossier Local</a>
+      <nav class="nav-links">
+        <a href="../">Interactive Workbench</a>
+        <a class="active" href="./">DMCC 2024 Guide</a>
+        <a href="../install/">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">IN FORCE 6 APRIL 2025 &middot; UK DMCC ACT 2024 PART 4 CH.1 &middot; CMA207</span>
+      <h1><code>s.230</code> Drip Pricing &amp; <code>Sch.20</code> Reviews Matrix</h1>
+      <p>Reference guide for the 10 deterministic DOM &amp; cross-step funnel rules checked locally by DMCCDossier Local against the Competition and Markets Authority (<code>CMA207</code>, April 2025) unfair commercial practices framework (direct CMA administrative penalty ceiling: up to 10% of global annual turnover or &pound;300,000).</p>
+      <div class="notice-banner">
+        <strong>Strict Statutory &amp; Technical Boundary:</strong> Covers <strong>in-force UK DMCC Act 2024 Part 4 Ch.1 only</strong>. Deferred Part 4 Ch.2 subscription contract rules are explicitly <strong>out of scope</strong>. Zero <code>host_permissions</code>; does <strong>NOT</strong> read <code>HttpOnly</code> cookies, cross-origin <code>&lt;iframe&gt;</code> DOM, or server traffic. Technical pre-check only &mdash; <strong>NOT legal advice</strong>.
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>1. Ten Deterministic Pre-Check Rules (DMCC-01 to DMCC-10)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>Severity</th><th>Statutory Anchor</th><th>What DMCCDossier Local Checks</th></tr></thead>
+          <tbody>
+            <tr><td><code>DMCC-01</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td>s.230(2)(b) / CMA207</td><td>Cross-step payable total rise (Checkout/Cart &gt; headline price) or late mandatory booking, admin, service, handling, card, order, processing, packaging, convenience, or platform fees.</td></tr>
+            <tr><td><code>DMCC-02</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td>s.230(2)(b),(4) / CMA207</td><td>B2C headline prices excluding VAT/taxes (<code>+ VAT</code>, <code>ex VAT</code>, <code>excl. VAT</code>, <code>plus tax</code>), with clause-level exemption for <code>inc. VAT</code> / <code>VAT included</code> / <code>no extra VAT</code>.</td></tr>
+            <tr><td><code>DMCC-03</code></td><td><span class="tag tag-high">HIGH</span></td><td>s.230(2)(c),(5) / CMA207</td><td>Unavoidable fixed delivery, postage, or order charges missing amount or calculation method in the invitation to purchase when no genuine free delivery/collection exists.</td></tr>
+            <tr><td><code>DMCC-04</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td>s.225-227 / CMA207</td><td>Pre-ticked paid add-on checkboxes (<code>checked</code> / <code>aria-checked="true"</code>) inside <code>&lt;form&gt;</code> or formless SPA modals (exempts free T&amp;Cs, &pound;0, or non-paid controls).</td></tr>
+            <tr><td><code>DMCC-05</code></td><td><span class="tag tag-high">HIGH</span></td><td>s.227, s.230 / CMA207</td><td>Mandatory fee terms concealed in collapsed <code>&lt;details&gt;</code>/accordions, <code>color:transparent</code>, <code>font-size:0px</code> / <code>&lt;11px</code>, <code>opacity&lt;0.15</code>, <code>sr-only</code>, or <code>&lt;4.5:1</code> low contrast.</td></tr>
+            <tr><td><code>DMCC-06</code></td><td><span class="tag tag-medium">MEDIUM</span></td><td>s.230(2)(b) / CMA207</td><td>Misleading <code>from &pound;X</code> headline or partitioned price carrying mandatory add-on fees without a representative minimum total price (multi-variant honest pricing exempted).</td></tr>
+            <tr><td><code>DMCC-07</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td>Sch.20 para.13 / CMA207</td><td>Incentivised, gifted, cashback, or prize-draw review context lacking prominent adjacent disclosure (exempts explicit <code>no incentivised reviews</code> policies).</td></tr>
+            <tr><td><code>DMCC-08</code></td><td><span class="tag tag-high">HIGH</span></td><td>Sch.20 para.13 / CMA207</td><td>Misleading rating aggregation, 4-5 star cherry-picking / suppressing negative reviews, or cross-product review pooling without clear disclosure.</td></tr>
+            <tr><td><code>DMCC-09</code></td><td><span class="tag tag-medium">MEDIUM</span></td><td>Sch.20 para.13 / CMA207</td><td>Consumer star ratings / review widgets lacking Verified Purchase status indicators and fake-review prevention policy disclosure (non-review pages exempted).</td></tr>
+            <tr><td><code>DMCC-10</code></td><td><span class="tag tag-medium">MEDIUM</span></td><td>s.225-227 / CMA207</td><td>Countdown timer, low-stock, or urgency pressure layered onto a funnel step that already contains drip fees or pre-ticked paid add-ons.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Four Audit Profiles &amp; Cross-Domain Isolation</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Targeted Live Filtering</h3>
+          <p class="sub">Switch between <code>full_funnel</code> (all 10 rules), <code>pricing_drip</code> (DMCC-01/02/03/05/06), <code>checkout_dark</code> (DMCC-01/03/04/05/10), and <code>reviews_sch20</code> (DMCC-07/08/09). Findings, KPIs, scores, CSV, and PDF filter deterministically.</p>
+        </div>
+        <div class="card">
+          <h3>UK Public Suffix &amp; PII Redaction</h3>
+          <p class="sub">Built-in UK two-part public suffix awareness (<code>co.uk</code>, <code>org.uk</code>, <code>gov.uk</code>, <code>ac.uk</code>, <code>ltd.uk</code>, <code>plc.uk</code>, <code>me.uk</code>) plus automatic PII scrubbing for UK phone numbers, IBANs, sort codes, payment cards, emails, and sensitive query parameters while preserving statutory citations and GBP product prices.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>DMCCDossier Local v1.0.1 &middot; Technical DOM &amp; Funnel Pre-Check Only &middot; Part 4 Ch.2 subscriptions out of scope &middot; NOT legal advice.</div>
+      <div class="footer-copy">&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, re-uploading, or redistribution is prohibited.</div>
+    </div>
+  </footer>
+</body>
+</html>

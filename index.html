@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>DMCCDossier Local -- UK DMCC Act 2024 Part 4 Ch.1 Pre-Check</title>
+  <meta name="description" content="100% local Chrome &amp; Edge MV3 cross-step funnel auditor for UK DMCC Act 2024 Part 4 Ch.1 (s.230 drip pricing &amp; Sch.20 reviews) + CMA207.">
+  <meta property="og:title" content="DMCCDossier Local -- UK DMCC Act 2024 Part 4 Ch.1 Pre-Check">
+  <meta property="og:description" content="Record PLP -> PDP -> Cart -> Checkout funnels locally with zero host_permissions and zero webRequest; export SHA-256 PDF &amp; UTF-8 BOM CSV.">
+  <meta property="og:image" content="https://deepfundai.github.io/site-dmccdossier/og-cover.jpg">
+  <meta property="og:url" content="https://deepfundai.github.io/site-dmccdossier/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./"><span class="brand-dot"></span>DMCCDossier Local</a>
+      <nav class="nav-links">
+        <a class="active" href="./">Interactive Workbench</a>
+        <a href="./dmcc-2024-guide/">DMCC 2024 Guide</a>
+        <a href="./install/">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">100% LOCAL MV3 &middot; ZERO HOST PERMISSIONS &middot; ZERO WEBREQUEST</span>
+      <h1>UK <code>DMCC Act 2024</code> Part 4 Ch.1 (<code>s.230</code> &amp; <code>Sch.20</code>) Local Auditor</h1>
+      <p>Run 10 deterministic cross-step funnel and DOM pre-checks (<code>DMCC-01</code>&ndash;<code>DMCC-10</code>) for UK B2C retail, e-commerce, SaaS, and CRO agencies against rules in force since <strong>6 April 2025</strong> (<code>CMA207</code>; direct CMA administrative penalties up to <strong>10% global turnover or &pound;300,000</strong>) &mdash; exporting SHA-256 PDF &amp; UTF-8 BOM CSV 100% locally.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#workbench">Try Multi-Step Workbench</a>
+        <a class="btn" href="./install/">Install Local MV3 Extension</a>
+        <a class="btn" href="./dmcc-2024-guide/">Read DMCC 2024 Guide</a>
+      </div>
+      <div class="notice-banner">
+        <strong>Explicit Statutory &amp; Technical Boundary:</strong> Anchored strictly to in-force <strong>UK DMCC Act 2024 Part 4 Ch.1</strong> (deferred Part 4 Ch.2 subscriptions out of scope). Zero <code>host_permissions</code>, zero <code>webRequest</code>/<code>debugger</code>; does <strong>NOT</strong> read <code>HttpOnly</code> cookies or cross-origin <code>&lt;iframe&gt;</code> DOM. Technical pre-check only &mdash; <strong>NOT legal advice</strong>.
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="workbench" class="card">
+      <h2>Interactive 100% Offline Multi-Step DMCC Workbench</h2>
+      <p class="sub">Switch UK funnel samples, filter profiles, paste single or multi-step HTML (PLP &rarr; PDP &rarr; Cart &rarr; Checkout) through the exact same local <code>core/</code> engine, or import an MV3 Side Panel JSON snapshot. Zero outbound network calls.</p>
+      <div class="grid-3 mt-18">
+        <label class="field">Sample Funnel Dataset
+          <select id="wbSamplePack">
+            <option value="non_compliant_uk_drip_funnel">Non-Compliant UK Drip &amp; Reviews Funnel (4 Steps)</option>
+            <option value="compliant_uk_transparent_store">Compliant UK Transparent Store Funnel (4 Steps)</option>
+          </select>
+        </label>
+        <label class="field">Audit Profile (Live Rule Re-Evaluation)
+          <select id="wbAuditProfile">
+            <option value="full_funnel">Full UK DMCC Part 4 Ch.1 (DMCC-01..DMCC-10)</option>
+            <option value="pricing_drip">Drip Pricing, VAT &amp; Delivery (s.230 / CMA207)</option>
+            <option value="checkout_dark">Checkout Dark Patterns &amp; Pre-Ticked Add-ons</option>
+            <option value="reviews_sch20">Fake &amp; Incentivised Reviews (Sch.20 para.13)</option>
+          </select>
+        </label>
+        <label class="field">Import Funnel Snapshot JSON<input id="wbImportJson" type="file" accept=".json,application/json"></label>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val" id="wbPages">0</div><div class="lbl">Funnel Steps</div></div>
+        <div class="kpi"><div class="val" id="wbDelta">&pound;0.00</div><div class="lbl">Drip Delta</div></div>
+        <div class="kpi"><div class="val" id="wbScore">0</div><div class="lbl">Readiness Score</div></div>
+        <div class="kpi"><div class="val" id="wbFindings">0</div><div class="lbl">Active Findings</div></div>
+        <div class="kpi"><div class="val" id="wbTierCap">0 / 0</div><div class="lbl">Steps in PDF</div></div>
+      </div>
+      <div class="grid-2 mt-18">
+        <label class="field">PDF &amp; CSV Evaluation Tier
+          <select id="wbTierMode">
+            <option value="free">Free Preview ($0 -- 3 steps / 6 findings watermarked PDF, CSV locked)</option>
+            <option value="solo">Solo ($39 -- clean unwatermarked PDF, zero Preview, CSV unlocked)</option>
+            <option value="agency">UK E-Com Agency White-Label ($69 -- custom branding + logo + CSV)</option>
+          </select>
+        </label>
+        <label class="field">Paste-HTML Step Role
+          <select id="wbPasteStepType">
+            <option value="auto">Auto-Detect Step (PLP / PDP / Cart / Checkout / Review)</option>
+            <option value="plp">PLP -- Product Listing</option>
+            <option value="pdp">PDP -- Product / Invitation to Purchase</option>
+            <option value="cart">Cart / Basket</option>
+            <option value="checkout">Checkout</option>
+            <option value="review_page">Review Page (Sch.20)</option>
+          </select>
+        </label>
+      </div>
+      <label class="field mt-18">Paste HTML Snippet (Single-Page or Multi-Step Funnel Builder)
+        <textarea id="wbPasteHtml" placeholder="Paste UK PLP, PDP, Cart, Checkout, or Review HTML here to analyze locally..."></textarea>
+      </label>
+      <div class="controls-row">
+        <button id="wbAnalyzeHtmlBtn" class="btn" type="button">Analyze Single Pasted HTML</button>
+        <button id="wbAddStepHtmlBtn" class="btn btn-primary" type="button">Append Step to Funnel</button>
+        <button id="wbClearFunnelBtn" class="btn btn-danger" type="button">Clear Custom Funnel</button>
+        <button id="wbResetSampleBtn" class="btn" type="button">Reset to Selected Sample</button>
+      </div>
+      <div class="grid-2 mt-18">
+        <label class="field">Organization / Agency Name<input id="wbAgencyName" type="text" value="ThamesCRO Compliance QA Ltd" maxlength="80"></label>
+        <label class="field">Report Subtitle<input id="wbSubtitle" type="text" value="UK DMCC Act 2024 Part 4 Ch.1 &amp; CMA207 Pre-Check" maxlength="120"></label>
+        <label class="field">Client / Storefront<input id="wbClientName" type="text" value="Albion Direct Homewares" maxlength="80"></label>
+        <label class="field">Lead QA Reviewer<input id="wbAuditorName" type="text" value="Oliver Bennett, UK CRO QA" maxlength="60"></label>
+        <label class="field">Contact Email<input id="wbContactEmail" type="email" value="dmcc-qa@thamescro.example.co.uk" maxlength="100"></label>
+        <label class="field">Primary Brand Color (#RRGGBB)<input id="wbPrimaryHex" type="text" value="#0F1F3D" maxlength="7"></label>
+      </div>
+      <div class="controls-row mt-18">
+        <label class="field">Optional Team Logo (PNG/JPEG, &le; 250 KB)<input id="wbLogoFile" type="file" accept="image/png,image/jpeg"></label>
+        <span id="wbLogoName" class="sub"></span>
+        <button id="wbRemoveLogo" class="btn hidden" type="button">Remove Logo</button>
+      </div>
+      <div id="wbBrandErrors" class="status err hidden"></div>
+      <div class="controls-row mt-18">
+        <button id="wbDownloadPdf" class="btn btn-primary" type="button">Export A4 PDF Dossier (SHA-256)</button>
+        <button id="wbDownloadPageCsv" class="btn btn-amber" type="button">Export Funnel Matrix CSV</button>
+        <button id="wbDownloadRemCsv" class="btn" type="button">Export Remediation Register CSV</button>
+      </div>
+      <div id="wbStatus" class="status">Ready. Switch Free / Solo / Agency tier above to export clean or white-label PDF &amp; CSV locally.</div>
+      <h3 class="mt-18">Offline UK DMCC Part 4 Ch.1 Rule &amp; Mandatory Fee Lookup</h3>
+      <div class="controls-row"><input id="wbLookupInput" type="text" placeholder="Search rule, statute, or mandatory fee term (e.g. DMCC-01, s.230, Sch.20, booking fee, VAT)..."></div>
+      <div id="wbLookupOutput" class="status">Type a rule code (DMCC-01..DMCC-10), statutory anchor (s.230 / Sch.20 / CMA207), or fee keyword to search offline.</div>
+      <h3 class="mt-18">Recorded Funnel Steps &amp; Drip Delta</h3>
+      <div id="wbPagesTable" class="table-wrap"></div>
+      <h3 class="mt-18">Deterministic Compliance Findings <span id="wbFindingsMeta" class="sub"></span></h3>
+      <div id="wbFindingsTable" class="table-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Pricing Anchor (Pre-Launch v1.0.1)</h2>
+      <div class="grid-3 mt-18">
+        <div class="card"><h3>Free Preview ($0)</h3><p class="sub">First 3 funnel steps / top-6 findings in watermarked A4 PDF, full on-screen findings, CSV locked.</p></div>
+        <div class="card"><h3>UK Merchant / QA Solo &middot; $39 one-time</h3><p class="sub">Unlimited local funnel steps, clean unwatermarked PDF (zero Preview badge) &amp; UTF-8 BOM CSV. Checkout disabled in v1.0.1 pre-launch.</p></div>
+        <div class="card"><h3>UK E-Com Agency White-Label &middot; $69 one-time</h3><p class="sub">Custom agency/subtitle/contact branding, PNG/JPEG logo + Remove Logo, unlimited funnels. Checkout disabled in v1.0.1 pre-launch.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>DMCCDossier Local v1.0.1 &middot; Technical DOM &amp; Funnel Pre-Check Only &middot; Part 4 Ch.2 subscriptions out of scope &middot; NOT legal advice.</div>
+      <div class="footer-copy">&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, re-uploading, or redistribution is prohibited.</div>
+    </div>
+  </footer>
+  <script src="./vendor/pdf-lib.min.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>
